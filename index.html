@@ -19,18 +19,20 @@ button:focus-visible{outline:3px solid #e3a72d;outline-offset:2px}
 .entry{border-top:1px solid var(--line);padding:13px 0}.entry:first-child{border-top:0}.numbers{font-size:22px;font-weight:750}.entry small{color:var(--muted)}.entry button{border:0;background:var(--blue2);color:var(--blue);padding:9px 12px;border-radius:10px;font-size:15px;margin-top:8px}
 nav{display:flex;gap:8px;margin:0 0 14px}nav button{flex:1;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:16px;color:var(--ink);font-weight:650}nav button.active{background:var(--blue);color:white}
 .hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #ecd9a6;padding:12px;border-radius:12px;font-size:15px}.empty{text-align:center;color:var(--muted);padding:18px 4px}
-#photoPreview{max-width:100%;max-height:260px;display:block;margin:12px auto;border-radius:12px}
+#photoPreview{max-width:100%;max-height:300px;display:block;margin:12px auto;border-radius:12px}
+#ocrStatus{margin-top:12px;padding:12px;border-radius:12px;background:var(--blue2);font-size:15px;white-space:pre-wrap}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
 @media(max-width:390px){.fields{gap:6px}.fields label{font-size:13px}.fields input{font-size:21px}.btn{font-size:16px}}
-</style></head>
+</style>
+</head>
 <body>
 <header><h1>Mein Blutdruck</h1><p>Einfach messen. Einfach festhalten.</p></header>
 <main>
 <nav><button class="active" data-tab="home">Start</button><button data-tab="history">Meine Werte</button><button data-tab="photo">Foto</button></nav>
 <section id="home">
 <div class="card"><h2>Was möchten Sie tun?</h2><div class="actions">
-<button class="btn" id="newEntry">＋ Werte eingeben</button><button class="btn secondary" id="goPhoto">▣ Foto auswählen</button>
-</div><p class="muted" style="margin-bottom:0">Sie können Ihre Messwerte von Hand eintragen oder ein Foto als Vorlage auswählen.</p></div>
+<button class="btn" id="newEntry">＋ Werte eingeben</button><button class="btn secondary" id="goPhoto">▣ Messgerät fotografieren</button>
+</div><p class="muted" style="margin-bottom:0">Sie können Ihre Messwerte von Hand eintragen oder ein Foto Ihres Messgeräts auswerten lassen.</p></div>
 <div class="card"><h2>Letzte Messung</h2><div id="latest" class="empty">Noch keine Messwerte gespeichert.</div></div>
 <div class="card"><h2>Hinweis</h2><p class="muted">Diese App dokumentiert Messwerte und stellt keine Diagnose. Bei Beschwerden oder auffälligen Messwerten wenden Sie sich bitte an medizinisches Fachpersonal.</p></div>
 </section>
@@ -47,11 +49,31 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
 <button class="btn full" type="submit">Messwert speichern</button><button class="btn secondary full" type="button" id="cancelForm">Abbrechen</button>
 </form></div></section>
 <section id="history" class="hidden"><div class="card"><h2>Meine Messwerte</h2><div class="two"><button class="btn secondary" id="exportCsv">CSV exportieren</button><button class="btn secondary" id="clearAll">Alle löschen</button></div><div id="entries" style="margin-top:12px" class="empty">Noch keine Messwerte vorhanden.</div></div></section>
-<section id="photo" class="hidden"><div class="card"><h2>Foto auswählen</h2><p>Wählen Sie ein Foto Ihres Messgeräts oder Blutdruckpasses aus. In dieser ersten Version wird das Bild nur angezeigt – die automatische Zahlenerkennung folgt als nächster Entwicklungsschritt.</p><label for="photoInput" class="btn secondary" style="cursor:pointer">Kamera oder Fotomediathek öffnen</label><input id="photoInput" type="file" accept="image/*" capture="environment" style="margin-top:10px"><img id="photoPreview" class="hidden" alt="Ausgewähltes Foto"><div class="notice">Bitte vergleichen Sie erkannte Werte später immer mit dem Display bzw. Ihrem Blutdruckpass, bevor Sie sie speichern.</div></div></section>
+<section id="photo" class="hidden"><div class="card">
+<h2>Messgerät fotografieren</h2>
+<p>Fotografieren Sie das Display möglichst gerade und gut beleuchtet. Die App versucht, SYS, DIA und Puls direkt auf diesem Gerät zu erkennen.</p>
+<label for="photoInput" class="btn secondary" style="cursor:pointer">Kamera öffnen</label>
+<input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden">
+<img id="photoPreview" class="hidden" alt="Foto des Blutdruckmessgeräts">
+<button id="recognizeBtn" class="btn full hidden" type="button">Zahlen im Foto erkennen</button>
+<div id="ocrStatus" class="hidden" aria-live="polite"></div>
+<div id="ocrFields" class="hidden">
+<h3 style="margin-top:14px">Erkannte Werte bitte prüfen</h3>
+<p class="muted">Kontrollieren Sie jede Zahl anhand des Displays. Die Erkennung kann sich irren.</p>
+<div class="fields">
+<div><label for="ocrSys">SYS</label><input id="ocrSys" type="number" inputmode="numeric" placeholder="SYS"></div>
+<div><label for="ocrDia">DIA</label><input id="ocrDia" type="number" inputmode="numeric" placeholder="DIA"></div>
+<div><label for="ocrPulse">Puls</label><input id="ocrPulse" type="number" inputmode="numeric" placeholder="Puls"></div>
+</div>
+<button id="useOcrBtn" class="btn full" type="button">Werte prüfen und übernehmen</button>
+</div>
+<div class="notice" style="margin-top:14px">Datenschutz: Das Foto wird im Browser auf diesem Gerät ausgewertet und nicht an einen OCR-Auswertungsserver gesendet. Beim ersten Start werden die OCR-Software und Sprachdaten aus dem Internet geladen. Bitte prüfen Sie die erkannten Zahlen immer selbst.</div>
+</div></section>
 <footer>Ihre Einträge bleiben in diesem Browser auf diesem Gerät gespeichert. Bei Löschen der Browserdaten können sie verloren gehen. Erstellen Sie regelmäßig einen Export.</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);let records=JSON.parse(localStorage.getItem('bpRecords')||'[]');let editId=null;
+const $=id=>document.getElementById(id);let records=JSON.parse(localStorage.getItem('bpRecords')||'[]');let editId=null;let selectedPhoto=null;let ocrWorker=null;
 function save(){localStorage.setItem('bpRecords',JSON.stringify(records));render()}
 function show(tab){['home','history','photo','formSection'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='history')render()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
@@ -60,11 +82,53 @@ function openForm(r){editId=r?.id||null;$('formTitle').textContent=editId?'Messu
 $('newEntry').onclick=()=>openForm();$('cancelForm').onclick=()=>show('home');$('goPhoto').onclick=()=>show('photo');
 $('entryForm').onsubmit=e=>{e.preventDefault();let r={id:editId||Date.now(),sys:+$('sys').value,dia:+$('dia').value,pulse:+$('pulse').value,date:$('date').value,time:$('time').value,note:$('note').value.trim()};if(r.sys<=r.dia){alert('Bitte prüfen Sie die Werte: Der obere Wert sollte über dem unteren Wert liegen.');return}if(editId)records=records.map(x=>x.id===editId?r:x);else records.push(r);records.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));save();show('history')};
 function render(){records.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));let latest=records[0];$('latest').innerHTML=latest?`<div class="numbers">${latest.sys}/${latest.dia} mmHg · Puls ${latest.pulse}</div><div class="muted">${latest.date} · ${latest.time}</div>`:'Noch keine Messwerte gespeichert.';$('entries').innerHTML=records.length?records.map(r=>`<div class="entry"><div class="numbers">${r.sys}/${r.dia} mmHg <span style="font-size:17px;font-weight:600">· Puls ${r.pulse}</span></div><small>${r.date} · ${r.time}${r.note?' · '+esc(r.note):''}</small><div><button onclick="editRecord(${r.id})">Bearbeiten</button> <button onclick="deleteRecord(${r.id})">Löschen</button></div></div>`).join(''):'Noch keine Messwerte vorhanden.'}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.editRecord=id=>openForm(records.find(r=>r.id===id));window.deleteRecord=id=>{if(confirm('Diesen Messwert wirklich löschen?')){records=records.filter(r=>r.id!==id);save()}}
 $('exportCsv').onclick=()=>{let rows=[['Datum','Uhrzeit','Systolisch','Diastolisch','Puls','Bemerkung'],...records.map(r=>[r.date,r.time,r.sys,r.dia,r.pulse,r.note])];let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='mein-blutdruck.csv';a.click();URL.revokeObjectURL(a.href)};
 $('clearAll').onclick=()=>{if(confirm('Wirklich alle gespeicherten Messwerte löschen? Diese Aktion kann nicht rückgängig gemacht werden.')){records=[];save()}}
-$('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden')};
+$('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;selectedPhoto=f;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden');$('recognizeBtn').classList.remove('hidden');$('ocrFields').classList.add('hidden');$('ocrStatus').classList.add('hidden')};
+async function getWorker(){
+ if(!window.Tesseract)throw new Error('Die Texterkennung konnte nicht geladen werden. Bitte prüfen Sie die Internetverbindung und versuchen Sie es erneut.');
+ if(!ocrWorker){$('ocrStatus').classList.remove('hidden');$('ocrStatus').textContent='Texterkennung wird vorbereitet …';ocrWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='loading tesseract core')$('ocrStatus').textContent='Texterkennung wird geladen …';else if(m.status==='loading language traineddata')$('ocrStatus').textContent='Sprachdaten werden geladen …';else if(m.status==='recognizing text')$('ocrStatus').textContent='Foto wird auf diesem Gerät ausgewertet … '+Math.round((m.progress||0)*100)+'%';}});}
+ return ocrWorker;
+}
+function findValue(text,labels){
+ const lines=text.toUpperCase().replace(/[|]/g,'I').split(/\n+/).map(x=>x.replace(/[^A-Z0-9\s:.-]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i];
+  for(const label of labels){
+   const re=new RegExp('(?:^|\\b)'+label+'\\b\\s*[:=.-]?\\s*([0-9]{2,3})\\b');
+   const m=line.match(re);if(m)return Number(m[1]);
+   if(new RegExp('(?:^|\\b)'+label+'\\b').test(line)){
+    const next=line.match(/(?:^|\\s)([0-9]{2,3})(?:\\s|$)/);if(next)return Number(next[1]);
+    if(lines[i+1]){const n=lines[i+1].match(/\b([0-9]{2,3})\b/);if(n)return Number(n[1]);}
+   }
+  }
+ }
+ return '';
+}
+$('recognizeBtn').onclick=async()=>{
+ if(!selectedPhoto)return;
+ $('recognizeBtn').disabled=true;$('recognizeBtn').textContent='Bitte warten …';$('ocrFields').classList.add('hidden');$('ocrStatus').classList.remove('hidden');
+ try{
+  const worker=await getWorker();
+  const result=await worker.recognize(selectedPhoto);
+  const text=result.data.text||'';
+  const sys=findValue(text,['SYS','SYSTOLIC','SYST']);
+  const dia=findValue(text,['DIA','DIASTOLIC']);
+  const pulse=findValue(text,['PUL','PULSE','PULS','PR']);
+  $('ocrSys').value=sys;$('ocrDia').value=dia;$('ocrPulse').value=pulse;
+  $('ocrFields').classList.remove('hidden');
+  $('ocrStatus').textContent=(sys&&dia&&pulse)?'Erkennung abgeschlossen. Bitte vergleichen Sie die Zahlen mit dem Display.':'Erkennung abgeschlossen, aber nicht alle Werte konnten eindeutig zugeordnet werden. Bitte tragen Sie fehlende Zahlen selbst ein.\n\nGelesener Text:\n'+text;
+ }catch(err){$('ocrStatus').textContent='Die Erkennung hat leider nicht funktioniert: '+(err.message||err)+'\nBitte versuchen Sie es mit einem schärferen, helleren Foto oder geben Sie die Werte von Hand ein.';}
+ finally{$('recognizeBtn').disabled=false;$('recognizeBtn').textContent='Zahlen im Foto erkennen';}
+};
+$('useOcrBtn').onclick=()=>{
+ const s=+$('ocrSys').value,d=+$('ocrDia').value,p=+$('ocrPulse').value;
+ if(!s||!d||!p||s<=d||s<50||s>300||d<30||d>200||p<20||p>250){alert('Bitte prüfen Sie SYS, DIA und Puls. Alle drei Werte müssen plausibel eingetragen sein.');return;}
+ openForm({sys:s,dia:d,pulse:p,date:localDate(),time:new Date().toTimeString().slice(0,5),note:'Aus Foto erkannt – bitte geprüft'});
+};
 render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script>
+</body></html>
