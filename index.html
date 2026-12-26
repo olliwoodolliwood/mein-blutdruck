@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#155b78"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mein Blutdruck</title>
+<style>
+:root{--blue:#155b78;--blue2:#e8f2f6;--ink:#173544;--muted:#526873;--line:#d5e0e5;--bg:#f4f7f8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+header{background:var(--blue);color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}header h1{margin:0;font-size:28px}header p{margin:5px 0 0;font-size:16px;opacity:.95}
+main{max-width:680px;margin:auto;padding:16px 14px 40px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 2px 8px #1837460a}
+h2{font-size:22px;margin:0 0 14px}h3{font-size:19px;margin:0 0 8px}.muted{color:var(--muted);font-size:15px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:12px 14px;border:0;border-radius:14px;background:var(--blue);color:white;font-weight:700;font-size:18px;cursor:pointer}.btn.secondary{background:var(--blue2);color:var(--blue);border:1px solid #c7dce5}.btn.full{width:100%;margin-top:12px}
+label{display:block;font-weight:650;margin:12px 0 6px}input,textarea{width:100%;font:inherit;font-size:20px;padding:13px;border:1.5px solid #aebfc7;border-radius:12px;background:white;color:var(--ink)}input:focus,textarea:focus{outline:3px solid #9dc9dc;border-color:var(--blue)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fields label{font-size:15px}.fields input{text-align:center;font-size:24px;font-weight:700;padding:12px 5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button:focus-visible{outline:3px solid #e3a72d;outline-offset:2px}
+.entry{border-top:1px solid var(--line);padding:13px 0}.entry:first-child{border-top:0}.numbers{font-size:22px;font-weight:750}.entry small{color:var(--muted)}.entry button{border:0;background:var(--blue2);color:var(--blue);padding:9px 12px;border-radius:10px;font-size:15px;margin-top:8px}
+nav{display:flex;gap:8px;margin:0 0 14px}nav button{flex:1;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:16px;color:var(--ink);font-weight:650}nav button.active{background:var(--blue);color:white}
+.hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #ecd9a6;padding:12px;border-radius:12px;font-size:15px}.empty{text-align:center;color:var(--muted);padding:18px 4px}
+#photoPreview{max-width:100%;max-height:260px;display:block;margin:12px auto;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:390px){.fields{gap:6px}.fields label{font-size:13px}.fields input{font-size:21px}.btn{font-size:16px}}
+</style></head>
+<body>
+<header><h1>Mein Blutdruck</h1><p>Einfach messen. Einfach festhalten.</p></header>
+<main>
+<nav><button class="active" data-tab="home">Start</button><button data-tab="history">Meine Werte</button><button data-tab="photo">Foto</button></nav>
+<section id="home">
+<div class="card"><h2>Was möchten Sie tun?</h2><div class="actions">
+<button class="btn" id="newEntry">＋ Werte eingeben</button><button class="btn secondary" id="goPhoto">▣ Foto auswählen</button>
+</div><p class="muted" style="margin-bottom:0">Sie können Ihre Messwerte von Hand eintragen oder ein Foto als Vorlage auswählen.</p></div>
+<div class="card"><h2>Letzte Messung</h2><div id="latest" class="empty">Noch keine Messwerte gespeichert.</div></div>
+<div class="card"><h2>Hinweis</h2><p class="muted">Diese App dokumentiert Messwerte und stellt keine Diagnose. Bei Beschwerden oder auffälligen Messwerten wenden Sie sich bitte an medizinisches Fachpersonal.</p></div>
+</section>
+<section id="formSection" class="hidden">
+<div class="card"><h2 id="formTitle">Neue Messung</h2>
+<form id="entryForm">
+<div class="fields">
+<div><label for="sys">Oberer Wert</label><input id="sys" type="number" min="50" max="300" inputmode="numeric" placeholder="120" required></div>
+<div><label for="dia">Unterer Wert</label><input id="dia" type="number" min="30" max="200" inputmode="numeric" placeholder="80" required></div>
+<div><label for="pulse">Puls</label><input id="pulse" type="number" min="20" max="250" inputmode="numeric" placeholder="70" required></div>
+</div>
+<div class="two"><div><label for="date">Datum</label><input id="date" type="date" required></div><div><label for="time">Uhrzeit</label><input id="time" type="time" required></div></div>
+<label for="note">Bemerkung (optional)</label><textarea id="note" rows="2" placeholder="Zum Beispiel morgens, vor der Einnahme ..."></textarea>
+<button class="btn full" type="submit">Messwert speichern</button><button class="btn secondary full" type="button" id="cancelForm">Abbrechen</button>
+</form></div></section>
+<section id="history" class="hidden"><div class="card"><h2>Meine Messwerte</h2><div class="two"><button class="btn secondary" id="exportCsv">CSV exportieren</button><button class="btn secondary" id="clearAll">Alle löschen</button></div><div id="entries" style="margin-top:12px" class="empty">Noch keine Messwerte vorhanden.</div></div></section>
+<section id="photo" class="hidden"><div class="card"><h2>Foto auswählen</h2><p>Wählen Sie ein Foto Ihres Messgeräts oder Blutdruckpasses aus. In dieser ersten Version wird das Bild nur angezeigt – die automatische Zahlenerkennung folgt als nächster Entwicklungsschritt.</p><label for="photoInput" class="btn secondary" style="cursor:pointer">Kamera oder Fotomediathek öffnen</label><input id="photoInput" type="file" accept="image/*" capture="environment" style="margin-top:10px"><img id="photoPreview" class="hidden" alt="Ausgewähltes Foto"><div class="notice">Bitte vergleichen Sie erkannte Werte später immer mit dem Display bzw. Ihrem Blutdruckpass, bevor Sie sie speichern.</div></div></section>
+<footer>Ihre Einträge bleiben in diesem Browser auf diesem Gerät gespeichert. Bei Löschen der Browserdaten können sie verloren gehen. Erstellen Sie regelmäßig einen Export.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let records=JSON.parse(localStorage.getItem('bpRecords')||'[]');let editId=null;
+function save(){localStorage.setItem('bpRecords',JSON.stringify(records));render()}
+function show(tab){['home','history','photo','formSection'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='history')render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function localDate(){let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function openForm(r){editId=r?.id||null;$('formTitle').textContent=editId?'Messung bearbeiten':'Neue Messung';$('sys').value=r?.sys??'';$('dia').value=r?.dia??'';$('pulse').value=r?.pulse??'';$('date').value=r?.date||localDate();$('time').value=r?.time||new Date().toTimeString().slice(0,5);$('note').value=r?.note||'';show('formSection');$('sys').focus()}
+$('newEntry').onclick=()=>openForm();$('cancelForm').onclick=()=>show('home');$('goPhoto').onclick=()=>show('photo');
+$('entryForm').onsubmit=e=>{e.preventDefault();let r={id:editId||Date.now(),sys:+$('sys').value,dia:+$('dia').value,pulse:+$('pulse').value,date:$('date').value,time:$('time').value,note:$('note').value.trim()};if(r.sys<=r.dia){alert('Bitte prüfen Sie die Werte: Der obere Wert sollte über dem unteren Wert liegen.');return}if(editId)records=records.map(x=>x.id===editId?r:x);else records.push(r);records.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));save();show('history')};
+function render(){records.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));let latest=records[0];$('latest').innerHTML=latest?`<div class="numbers">${latest.sys}/${latest.dia} mmHg · Puls ${latest.pulse}</div><div class="muted">${latest.date} · ${latest.time}</div>`:'Noch keine Messwerte gespeichert.';$('entries').innerHTML=records.length?records.map(r=>`<div class="entry"><div class="numbers">${r.sys}/${r.dia} mmHg <span style="font-size:17px;font-weight:600">· Puls ${r.pulse}</span></div><small>${r.date} · ${r.time}${r.note?' · '+esc(r.note):''}</small><div><button onclick="editRecord(${r.id})">Bearbeiten</button> <button onclick="deleteRecord(${r.id})">Löschen</button></div></div>`).join(''):'Noch keine Messwerte vorhanden.'}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.editRecord=id=>openForm(records.find(r=>r.id===id));window.deleteRecord=id=>{if(confirm('Diesen Messwert wirklich löschen?')){records=records.filter(r=>r.id!==id);save()}}
+$('exportCsv').onclick=()=>{let rows=[['Datum','Uhrzeit','Systolisch','Diastolisch','Puls','Bemerkung'],...records.map(r=>[r.date,r.time,r.sys,r.dia,r.pulse,r.note])];let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='mein-blutdruck.csv';a.click();URL.revokeObjectURL(a.href)};
+$('clearAll').onclick=()=>{if(confirm('Wirklich alle gespeicherten Messwerte löschen? Diese Aktion kann nicht rückgängig gemacht werden.')){records=[];save()}}
+$('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden')};
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
