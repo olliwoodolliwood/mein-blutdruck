@@ -6,515 +6,323 @@
 <meta name="theme-color" content="#155b78">
 <title>Mein Blutdruck</title>
 <style>
-:root {
-  --blue:#155b78;
-  --light:#e8f2f6;
-  --ink:#173544;
-  --line:#d5e0e5;
-  --bg:#f4f7f8;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-header {
-  background:var(--blue);
-  color:white;
-  padding:22px 18px;
-  border-radius:0 0 20px 20px;
-}
-header h1 { margin:0; font-size:27px; }
-header p { margin:5px 0 0; }
-main { max-width:650px; margin:auto; padding:15px; }
-.card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:17px;
-  margin-bottom:14px;
-}
-h2 { margin:0 0 14px; font-size:21px; }
-nav { display:flex; gap:8px; margin-bottom:14px; }
-button { cursor:pointer; font:inherit; }
-nav button {
-  flex:1;
-  padding:12px 5px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:white;
-}
-nav button.active {
-  background:var(--blue);
-  color:white;
-}
-.actions,.two {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-.btn {
-  display:block;
-  width:100%;
-  min-height:50px;
-  padding:12px;
-  border:0;
-  border-radius:12px;
-  background:var(--blue);
-  color:white;
-  font-weight:650;
-}
-.btn.secondary {
-  background:var(--light);
-  color:var(--blue);
-  border:1px solid #c7dce5;
-}
-.full { margin-top:12px; }
-label {
-  display:block;
-  font-weight:650;
-  margin:12px 0 5px;
-}
-input,textarea {
-  width:100%;
-  padding:12px;
-  border:1px solid #aebfc7;
-  border-radius:10px;
-  background:white;
-  color:var(--ink);
-  font:inherit;
-  font-size:19px;
-}
-.fields {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-.fields input {
-  text-align:center;
-  font-weight:bold;
-}
-.hidden { display:none !important; }
-.muted { color:#526873; font-size:14px; }
-.entry {
-  border-top:1px solid var(--line);
-  padding:13px 0;
-}
-.numbers { font-size:21px; font-weight:bold; }
-.entry button {
-  margin-top:8px;
-  margin-right:5px;
-  padding:8px 12px;
-  border:0;
-  border-radius:9px;
-  background:var(--light);
-  color:var(--blue);
-}
-.empty { text-align:center; padding:15px 0; color:#526873; }
-footer {
-  text-align:center;
-  color:#526873;
-  font-size:13px;
-  padding:15px;
-}
-#photoStatus {
-  margin-top:12px;
-  padding:10px;
-  border-radius:10px;
-  background:var(--light);
-  color:var(--blue);
-  font-size:14px;
-}
+:root{--blue:#155b78;--light:#e8f2f6;--ink:#173544;--line:#d5e0e5;--bg:#f4f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--blue);color:white;padding:22px 18px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0 0}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px}
+h2{margin:0 0 14px;font-size:21px}
+nav{display:flex;gap:8px;margin-bottom:14px}
+button{cursor:pointer;font:inherit}
+nav button{flex:1;padding:12px 5px;border:1px solid var(--line);border-radius:11px;background:white}
+nav button.active{background:var(--blue);color:white}
+.actions,.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:block;width:100%;min-height:50px;padding:12px;border:0;border-radius:12px;background:var(--blue);color:white;font-weight:650}
+.btn.secondary{background:var(--light);color:var(--blue);border:1px solid #c7dce5}
+.full{margin-top:12px}
+label{display:block;font-weight:650;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #aebfc7;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:19px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields input{text-align:center;font-weight:bold}
+.hidden{display:none!important}
+.muted{color:#526873;font-size:14px}
+.entry{border-top:1px solid var(--line);padding:13px 0}
+.numbers{font-size:21px;font-weight:bold}
+.entry button{margin-top:8px;margin-right:5px;padding:8px 12px;border:0;border-radius:9px;background:var(--light);color:var(--blue)}
+.empty{text-align:center;padding:15px 0;color:#526873}
+footer{text-align:center;color:#526873;font-size:13px;padding:15px}
+#photoStatus{margin-top:12px;padding:10px;border-radius:10px;background:var(--light);color:var(--blue);font-size:14px}
 </style>
 </head>
 <body>
 <header>
-  <h1>Mein Blutdruck</h1>
-  <p>Einfach messen. Einfach festhalten.</p>
+<h1>Mein Blutdruck</h1>
+<p>Einfach messen. Einfach festhalten.</p>
 </header>
 <main>
 <nav>
-  <button type="button" class="active" id="homeTab">Start</button>
-  <button type="button" id="historyTab">Meine Werte</button>
+<button type="button" class="active" id="homeTab">Start</button>
+<button type="button" id="historyTab">Meine Werte</button>
 </nav>
+
 <section id="home">
-  <div class="card">
-    <h2>Was möchten Sie tun?</h2>
-    <div class="actions">
-      <button type="button" class="btn" id="newEntry">
-        ＋ Werte eingeben
-      </button>
-      <button type="button" class="btn secondary" id="photoButton">
-        ▣ Messgerät fotografieren
-      </button>
-    </div>
-    <input id="photoInput" class="hidden"
-      type="file" accept="image/*" capture="environment">
-    <div id="photoStatus" class="hidden"></div>
-    <p class="muted">
-      Tragen Sie Ihre Messwerte von Hand ein oder fotografieren Sie Ihr Messgerät.
-    </p>
-  </div>
-  <div class="card">
-    <h2>Letzte Messung</h2>
-    <div id="latest" class="empty">
-      Noch keine Messwerte gespeichert.
-    </div>
-  </div>
+<div class="card">
+<h2>Was möchten Sie tun?</h2>
+<div class="actions">
+<button type="button" class="btn" id="newEntry">＋ Werte eingeben</button>
+<button type="button" class="btn secondary" id="photoButton">▣ Messgerät fotografieren</button>
+</div>
+<input id="photoInput" class="hidden" type="file" accept="image/*" capture="environment">
+<div id="photoStatus" class="hidden"></div>
+<p class="muted">Tragen Sie Ihre Messwerte von Hand ein oder fotografieren Sie Ihr Messgerät.</p>
+</div>
+<div class="card">
+<h2>Letzte Messung</h2>
+<div id="latest" class="empty">Noch keine Messwerte gespeichert.</div>
+</div>
 </section>
+
 <section id="formSection" class="hidden">
-  <div class="card">
-    <h2 id="formTitle">Neue Messung</h2>
-    <form id="entryForm">
-      <div class="fields">
-        <div>
-          <label for="sys">SYS</label>
-          <input id="sys" type="number" min="50" max="300" required>
-        </div>
-        <div>
-          <label for="dia">DIA</label>
-          <input id="dia" type="number" min="30" max="200" required>
-        </div>
-        <div>
-          <label for="pulse">Puls</label>
-          <input id="pulse" type="number" min="20" max="250" required>
-        </div>
-      </div>
-      <div class="two">
-        <div>
-          <label for="date">Datum</label>
-          <input id="date" type="date" required>
-        </div>
-        <div>
-          <label for="time">Uhrzeit</label>
-          <input id="time" type="time" required>
-        </div>
-      </div>
-      <label for="note">Bemerkung (optional)</label>
-      <textarea id="note" rows="2"></textarea>
-      <button class="btn full" type="submit">
-        Messwert speichern
-      </button>
-      <button class="btn secondary full" type="button" id="cancelForm">
-        Abbrechen
-      </button>
-    </form>
-  </div>
+<div class="card">
+<h2 id="formTitle">Neue Messung</h2>
+<form id="entryForm">
+<div class="fields">
+<div><label for="sys">SYS</label><input id="sys" type="number" min="50" max="300" required></div>
+<div><label for="dia">DIA</label><input id="dia" type="number" min="30" max="200" required></div>
+<div><label for="pulse">Puls</label><input id="pulse" type="number" min="20" max="250" required></div>
+</div>
+<div class="two">
+<div><label for="date">Datum</label><input id="date" type="date" required></div>
+<div><label for="time">Uhrzeit</label><input id="time" type="time" required></div>
+</div>
+<label for="note">Bemerkung (optional)</label>
+<textarea id="note" rows="2"></textarea>
+<button class="btn full" type="submit">Messwert speichern</button>
+<button class="btn secondary full" type="button" id="cancelForm">Abbrechen</button>
+</form>
+</div>
 </section>
+
 <section id="history" class="hidden">
-  <div class="card">
-    <h2>Meine Messwerte</h2>
-    <div class="two">
-      <button type="button" class="btn secondary" id="exportCsv">
-        CSV exportieren
-      </button>
-      <button type="button" class="btn secondary" id="clearAll">
-        Alle löschen
-      </button>
-    </div>
-    <div id="entries"></div>
-  </div>
+<div class="card">
+<h2>Meine Messwerte</h2>
+<div class="two">
+<button type="button" class="btn secondary" id="exportCsv">CSV exportieren</button>
+<button type="button" class="btn secondary" id="clearAll">Alle löschen</button>
+</div>
+<div id="entries"></div>
+</div>
 </section>
-<footer>
-  Die Messwerte werden lokal in diesem Browser gespeichert.
-  Bitte regelmäßig einen CSV-Export erstellen.
-</footer>
+<footer>Die Messwerte werden lokal in diesem Browser gespeichert. Bitte regelmäßig einen CSV-Export erstellen.</footer>
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-(function () {
+(function(){
 "use strict";
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = "bpRecords";
-let records = [];
-let editId = null;
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  if (Array.isArray(saved)) records = saved;
-} catch (error) {
-  records = [];
+const $=id=>document.getElementById(id);
+const STORAGE_KEY="bpRecords";
+let records=[];
+let editId=null;
+
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(Array.isArray(saved))records=saved;
+}catch(e){records=[];}
+
+function store(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
+  return true;
+ }catch(e){alert("Die Daten konnten nicht gespeichert werden.");return false;}
 }
-function store() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    return true;
-  } catch (error) {
-    alert("Die Daten konnten nicht gespeichert werden.");
-    return false;
+function today(){
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function show(section){
+ ["home","formSection","history"].forEach(id=>$(id).classList.toggle("hidden",id!==section));
+ $("homeTab").classList.toggle("active",section==="home");
+ $("historyTab").classList.toggle("active",section==="history");
+ if(section==="history")render();
+}
+function openForm(record){
+ const r=record||{};
+ editId=r.id||null;
+ $("formTitle").textContent=editId?"Messung bearbeiten":"Neue Messung";
+ $("sys").value=r.sys??"";
+ $("dia").value=r.dia??"";
+ $("pulse").value=r.pulse??"";
+ $("date").value=r.date||today();
+ $("time").value=r.time||new Date().toTimeString().slice(0,5);
+ $("note").value=r.note||"";
+ show("formSection");
+}
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function render(){
+ records.sort((a,b)=>((b.date||"")+(b.time||"")).localeCompare((a.date||"")+(a.time||"")));
+ const latest=records[0];
+ $("latest").innerHTML=latest?
+ `<div class="numbers">${latest.sys}/${latest.dia} mmHg · Puls ${latest.pulse}</div>
+ <div class="muted">${escapeHtml(latest.date)} · ${escapeHtml(latest.time)}</div>`:
+ "Noch keine Messwerte gespeichert.";
+ if(!records.length){$("entries").innerHTML='<div class="empty">Noch keine Messwerte vorhanden.</div>';return;}
+ $("entries").innerHTML=records.map(r=>`
+ <div class="entry">
+ <div class="numbers">${r.sys}/${r.dia} mmHg · Puls ${r.pulse}</div>
+ <div class="muted">${escapeHtml(r.date)} · ${escapeHtml(r.time)}</div>
+ <div>${escapeHtml(r.note||"")}</div>
+ <button type="button" data-edit="${r.id}">Bearbeiten</button>
+ <button type="button" data-delete="${r.id}">Löschen</button>
+ </div>`).join("");
+}
+$("homeTab").addEventListener("click",()=>show("home"));
+$("historyTab").addEventListener("click",()=>show("history"));
+$("newEntry").addEventListener("click",()=>openForm());
+$("cancelForm").addEventListener("click",()=>show("home"));
+
+/* FOTOERKENNUNG */
+$("photoButton").addEventListener("click",()=>$("photoInput").click());
+
+function loadImage(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Foto konnte nicht geöffnet werden."));};
+  img.src=url;
+ });
+}
+
+function makeGrayCanvas(img,x,y,width,height){
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.round(width*4);
+ canvas.height=Math.round(height*4);
+ const ctx=canvas.getContext("2d");
+ ctx.drawImage(img,x,y,width,height,0,0,canvas.width,canvas.height);
+ const data=ctx.getImageData(0,0,canvas.width,canvas.height);
+ for(let i=0;i<data.data.length;i+=4){
+  const gray=.299*data.data[i]+.587*data.data[i+1]+.114*data.data[i+2];
+  const value=gray<145?0:255;
+  data.data[i]=value;
+  data.data[i+1]=value;
+  data.data[i+2]=value;
+ }
+ ctx.putImageData(data,0,0);
+ return canvas;
+}
+
+function readNumber(text){
+ const matches=text.match(/\d{2,3}/g)||[];
+ for(const match of matches){
+  const n=Number(match);
+  if(n>=20&&n<=300)return n;
+ }
+ return null;
+}
+
+$("photoInput").addEventListener("change",async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ const status=$("photoStatus");
+ status.classList.remove("hidden");
+ status.textContent="Foto wird vorbereitet ...";
+
+ try{
+  if(!window.Tesseract)throw new Error("Texterkennung konnte nicht geladen werden.");
+  const img=await loadImage(file);
+
+  /*
+    Neuer Displayausschnitt:
+    Anhand des letzten Fotos liegt das Display
+    ungefähr bei x=29%, y=15%, Breite=42%, Höhe=39%.
+  */
+  const x=img.width*.29;
+  const y=img.height*.15;
+  const width=img.width*.42;
+  const height=img.height*.39;
+  const rowHeight=height/3;
+  const values=[];
+
+  for(let i=0;i<3;i++){
+   status.textContent="Bereite Display-Zeile "+(i+1)+" vor ...";
+   const canvas=makeGrayCanvas(img,x,y+i*rowHeight,width,rowHeight);
+   status.textContent="Lese Display-Zeile "+(i+1)+" ...";
+
+   const result=await Tesseract.recognize(canvas,"eng",{
+    logger:m=>{
+     if(m.status==="recognizing text"){
+      status.textContent="Zeile "+(i+1)+": "+Math.round(m.progress*100)+"%";
+     }
+    },
+    tessedit_char_whitelist:"0123456789",
+    tessedit_pageseg_mode:7
+   });
+   values.push(readNumber(result.data.text));
   }
-}
-function today() {
-  const d = new Date();
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-    .toISOString().slice(0,10);
-}
-function show(section) {
-  ["home","formSection","history"].forEach(id => {
-    $(id).classList.toggle("hidden", id !== section);
-  });
-  $("homeTab").classList.toggle("active", section === "home");
-  $("historyTab").classList.toggle("active", section === "history");
-  if (section === "history") render();
-}
-function openForm(record) {
-  const r = record || {};
-  editId = r.id || null;
-  $("formTitle").textContent =
-    editId ? "Messung bearbeiten" : "Neue Messung";
-  $("sys").value = r.sys ?? "";
-  $("dia").value = r.dia ?? "";
-  $("pulse").value = r.pulse ?? "";
-  $("date").value = r.date || today();
-  $("time").value = r.time || new Date().toTimeString().slice(0,5);
-  $("note").value = r.note || "";
-  show("formSection");
-}
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-function render() {
-  records.sort((a,b) =>
-    ((b.date || "") + (b.time || ""))
-    .localeCompare((a.date || "") + (a.time || ""))
-  );
-  const latest = records[0];
-  $("latest").innerHTML = latest
-    ? `<div class="numbers">${latest.sys}/${latest.dia} mmHg · Puls ${latest.pulse}</div>
-       <div class="muted">${escapeHtml(latest.date)} · ${escapeHtml(latest.time)}</div>`
-    : "Noch keine Messwerte gespeichert.";
-  if (!records.length) {
-    $("entries").innerHTML =
-      '<div class="empty">Noch keine Messwerte vorhanden.</div>';
-    return;
+
+  const [sys,dia,pulse]=values;
+
+  if(!sys||!dia||!pulse||sys<70||sys>260||dia<40||dia>150||pulse<30||pulse>220||sys<=dia){
+   status.textContent="Die Zahlen konnten nicht sicher erkannt werden. Bitte erneut fotografieren oder von Hand eingeben.";
+   return;
   }
-  $("entries").innerHTML = records.map(r => `
-    <div class="entry">
-      <div class="numbers">${r.sys}/${r.dia} mmHg · Puls ${r.pulse}</div>
-      <div class="muted">${escapeHtml(r.date)} · ${escapeHtml(r.time)}</div>
-      <div>${escapeHtml(r.note || "")}</div>
-      <button type="button" data-edit="${r.id}">Bearbeiten</button>
-      <button type="button" data-delete="${r.id}">Löschen</button>
-    </div>
-  `).join("");
-}
-$("homeTab").addEventListener("click", () => show("home"));
-$("historyTab").addEventListener("click", () => show("history"));
-$("newEntry").addEventListener("click", () => openForm());
-$("cancelForm").addEventListener("click", () => show("home"));
-/* FOTO UND VERBESSERTE TEXTERKENNUNG */
-$("photoButton").addEventListener("click", () => {
-  $("photoInput").click();
+
+  status.textContent="Erkannt: "+sys+" / "+dia+" · Puls "+pulse+". Bitte kontrollieren!";
+  openForm({sys,dia,pulse});
+
+ }catch(error){
+  console.error(error);
+  status.textContent="Die Foto-Erkennung hat nicht funktioniert. Bitte Internetverbindung prüfen und erneut versuchen.";
+ }finally{
+  event.target.value="";
+ }
 });
-function loadImage(file) {
-  return new Promise((resolve,reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      resolve(img);
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Foto konnte nicht geöffnet werden."));
-    };
-    img.src = url;
-  });
-}
-function makeGrayCanvas(img, x, y, width, height) {
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(width * 4);
-  canvas.height = Math.round(height * 4);
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(
-    img,
-    x, y, width, height,
-    0, 0, canvas.width, canvas.height
-  );
-  const data = ctx.getImageData(
-    0,0,canvas.width,canvas.height
-  );
-  for (let i=0; i<data.data.length; i+=4) {
-    const gray =
-      0.299 * data.data[i] +
-      0.587 * data.data[i+1] +
-      0.114 * data.data[i+2];
-    const value = gray < 145 ? 0 : 255;
-    data.data[i] = value;
-    data.data[i+1] = value;
-    data.data[i+2] = value;
-  }
-  ctx.putImageData(data,0,0);
-  return canvas;
-}
-function readNumber(text) {
-  const matches = text.match(/\d{2,3}/g) || [];
-  for (const match of matches) {
-    const number = Number(match);
-    if (number >= 20 && number <= 300) return number;
-  }
-  return null;
-}
-$("photoInput").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  const status = $("photoStatus");
-  status.classList.remove("hidden");
-  status.textContent = "Foto wird vorbereitet ...";
-  try {
-    if (!window.Tesseract) {
-      throw new Error("Texterkennung konnte nicht geladen werden.");
-    }
-    const img = await loadImage(file);
-    /*
-      Ausschnitt für das Display.
-      Die Werte sind auf das gezeigte Messgerät abgestimmt.
-    */
-    const x = img.width * 0.27;
-    const y = img.height * 0.38;
-    const width = img.width * 0.46;
-    const height = img.height * 0.35;
-    const rowHeight = height / 3;
-    const rows = [];
-    for (let i=0; i<3; i++) {
-      const row = makeGrayCanvas(
-        img,
-        x,
-        y + i * rowHeight,
-        width,
-        rowHeight
-      );
-      rows.push(row);
-    }
-    status.textContent = "Display wird Zeile für Zeile gelesen ...";
-    const values = [];
-    for (let i=0; i<3; i++) {
-      status.textContent =
-        "Erkenne Zeile " + (i+1) + " von 3 ...";
-      const result = await Tesseract.recognize(
-        rows[i],
-        "eng",
-        {
-          logger: message => {
-            if (message.status === "recognizing text") {
-              status.textContent =
-                "Zeile " + (i+1) + ": " +
-                Math.round(message.progress * 100) + "%";
-            }
-          },
-          tessedit_char_whitelist: "0123456789",
-          tessedit_pageseg_mode: 7
-        }
-      );
-      values.push(readNumber(result.data.text));
-    }
-    const sys = values[0];
-    const dia = values[1];
-    const pulse = values[2];
-    if (
-      !sys || !dia || !pulse ||
-      sys < 70 || sys > 260 ||
-      dia < 40 || dia > 150 ||
-      pulse < 30 || pulse > 220 ||
-      sys <= dia
-    ) {
-      status.textContent =
-        "Die drei Zahlen konnten nicht sicher erkannt werden. Bitte ein neues Foto versuchen oder die Werte von Hand eingeben.";
-      return;
-    }
-    status.textContent =
-      "Erkannt: " + sys + " / " + dia +
-      " · Puls " + pulse +
-      ". Bitte kontrollieren!";
-    openForm({sys,dia,pulse});
-  } catch (error) {
-    console.error(error);
-    status.textContent =
-      "Die Foto-Erkennung hat nicht funktioniert. Bitte Internetverbindung prüfen und erneut versuchen.";
-  } finally {
-    event.target.value = "";
-  }
+
+/* SPEICHERN */
+$("entryForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const r={
+  id:editId||Date.now(),
+  sys:Number($("sys").value),
+  dia:Number($("dia").value),
+  pulse:Number($("pulse").value),
+  date:$("date").value,
+  time:$("time").value,
+  note:$("note").value.trim()
+ };
+ if(r.sys<=r.dia){alert("Bitte prüfen: SYS sollte über DIA liegen.");return;}
+ if(editId)records=records.map(old=>old.id===editId?r:old);
+ else records.push(r);
+ if(store())show("history");
 });
-/* MESSWERTE SPEICHERN */
-$("entryForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const r = {
-    id: editId || Date.now(),
-    sys: Number($("sys").value),
-    dia: Number($("dia").value),
-    pulse: Number($("pulse").value),
-    date: $("date").value,
-    time: $("time").value,
-    note: $("note").value.trim()
-  };
-  if (r.sys <= r.dia) {
-    alert("Bitte prüfen: SYS sollte über DIA liegen.");
-    return;
-  }
-  if (editId) {
-    records = records.map(old =>
-      old.id === editId ? r : old
-    );
-  } else {
-    records.push(r);
-  }
-  if (store()) show("history");
-});
+
 /* BEARBEITEN UND LÖSCHEN */
-$("entries").addEventListener("click", event => {
-  const edit = event.target.closest("[data-edit]");
-  const del = event.target.closest("[data-delete]");
-  if (edit) {
-    const id = Number(edit.dataset.edit);
-    const record = records.find(r => Number(r.id) === id);
-    if (record) openForm(record);
+$("entries").addEventListener("click",event=>{
+ const edit=event.target.closest("[data-edit]");
+ const del=event.target.closest("[data-delete]");
+ if(edit){
+  const id=Number(edit.dataset.edit);
+  const record=records.find(r=>Number(r.id)===id);
+  if(record)openForm(record);
+ }
+ if(del){
+  const id=Number(del.dataset.delete);
+  if(confirm("Diesen Messwert löschen?")){
+   records=records.filter(r=>Number(r.id)!==id);
+   if(store())render();
   }
-  if (del) {
-    const id = Number(del.dataset.delete);
-    if (confirm("Diesen Messwert löschen?")) {
-      records = records.filter(r => Number(r.id) !== id);
-      if (store()) render();
-    }
-  }
+ }
 });
-/* ALLE WERTE LÖSCHEN */
-$("clearAll").addEventListener("click", () => {
-  if (confirm("Alle Messwerte wirklich löschen?")) {
-    records = [];
-    if (store()) render();
-  }
+
+/* ALLE LÖSCHEN */
+$("clearAll").addEventListener("click",()=>{
+ if(confirm("Alle Messwerte wirklich löschen?")){
+  records=[];
+  if(store())render();
+ }
 });
+
 /* CSV EXPORT */
-$("exportCsv").addEventListener("click", () => {
-  const rows = [
-    ["Datum","Uhrzeit","SYS","DIA","Puls","Bemerkung"],
-    ...records.map(r => [
-      r.date,r.time,r.sys,r.dia,r.pulse,r.note
-    ])
-  ];
-  const csv = "\ufeff" + rows.map(row =>
-    row.map(value =>
-      '"' + String(value ?? "").replace(/"/g,'""') + '"'
-    ).join(";")
-  ).join("\r\n");
-  const url = URL.createObjectURL(
-    new Blob([csv],{type:"text/csv;charset=utf-8"})
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "mein-blutdruck.csv";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url),1000);
+$("exportCsv").addEventListener("click",()=>{
+ const rows=[["Datum","Uhrzeit","SYS","DIA","Puls","Bemerkung"],
+ ...records.map(r=>[r.date,r.time,r.sys,r.dia,r.pulse,r.note])];
+ const csv="\ufeff"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="mein-blutdruck.csv";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+
 render();
 show("home");
 console.log("Mein Blutdruck erfolgreich gestartet.");
