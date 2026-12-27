@@ -402,6 +402,8 @@ ocrType:'error'
 
 render();
 
+alert('JavaScript funktioniert!');
+
 if('serviceWorker'in navigator)
 window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
