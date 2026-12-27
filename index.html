@@ -147,7 +147,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
 <script>
 const $=id=>document.getElementById(id);
 let records=[];
-try{records=JSON.parse(localStorage.getItem('bpRecords')||'[]')}catch(e){}
+try{
+  const saved=JSON.parse(localStorage.getItem('bpRecords')||'[]');
+  if(Array.isArray(saved)) records=saved;
+}catch(e){
+  records=[];
+}
+
 let editId=null,worker=null,photoUrl=null;
 
 function save(){
