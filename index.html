@@ -1,423 +1,408 @@
+
 <!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#155b78">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mein Blutdruck</title>
 <style>
-:root{--blue:#155b78;--blue2:#e8f2f6;--ink:#173544;--muted:#526873;--line:#d5e0e5;--bg:#f4f7f8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
-header{background:var(--blue);color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:28px}
-header p{margin:5px 0 0;font-size:16px}
-main{max-width:680px;margin:auto;padding:16px 14px 40px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 2px 8px #1837460a}
-h2{font-size:22px;margin:0 0 14px}
-.muted{color:var(--muted);font-size:15px}
-.actions,.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px;border:0;border-radius:14px;background:var(--blue);color:white;font-weight:700;font-size:17px;cursor:pointer}
-.btn.secondary{background:var(--blue2);color:var(--blue);border:1px solid #c7dce5}
-.btn.full{width:100%;margin-top:12px}
-label{display:block;font-weight:650;margin:12px 0 6px}
-input,textarea{width:100%;font:inherit;font-size:20px;padding:13px;border:1.5px solid #aebfc7;border-radius:12px;background:white;color:var(--ink)}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.fields label{font-size:14px}
-.fields input{text-align:center;font-size:23px;font-weight:700;padding:12px 4px}
-nav{display:flex;gap:8px;margin-bottom:14px}
-nav button{flex:1;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:16px;color:var(--ink);font-weight:650}
-nav button.active{background:var(--blue);color:white}
-.hidden{display:none!important}
-.status{margin:12px 0;padding:12px;border-radius:12px;background:var(--blue2);font-size:15px;white-space:pre-wrap}
-.status.error{background:#fff0ed;border:1px solid #e8b8ad}
-.status.success{background:#edf8ef;border:1px solid #b9d8bd}
-#photoPreview{max-width:100%;max-height:320px;display:block;margin:12px auto;border-radius:12px}
-.entry{border-top:1px solid var(--line);padding:13px 0}
-.numbers{font-size:22px;font-weight:750}
-.entry small{color:var(--muted)}
-.entry button{border:0;background:var(--blue2);color:var(--blue);padding:9px 12px;border-radius:10px;margin-top:8px}
-.empty{text-align:center;color:var(--muted);padding:18px 4px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
-@media(max-width:390px){
-.fields{gap:6px}
-.fields label{font-size:12px}
-.fields input{font-size:20px}
-.btn{font-size:15px}
+:root {
+  --blue:#155b78;
+  --light:#e8f2f6;
+  --ink:#173544;
+  --line:#d5e0e5;
+  --bg:#f4f7f8;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header {
+  background:var(--blue);
+  color:white;
+  padding:22px 18px;
+  border-radius:0 0 20px 20px;
+}
+header h1 { margin:0; font-size:27px; }
+header p { margin:5px 0 0; }
+main { max-width:650px; margin:auto; padding:15px; }
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:17px;
+  margin-bottom:14px;
+}
+h2 { margin:0 0 14px; font-size:21px; }
+nav { display:flex; gap:8px; margin-bottom:14px; }
+button {
+  cursor:pointer;
+  font:inherit;
+}
+nav button {
+  flex:1;
+  padding:12px 5px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:white;
+}
+nav button.active {
+  background:var(--blue);
+  color:white;
+}
+.actions,.two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.btn {
+  display:block;
+  width:100%;
+  min-height:50px;
+  padding:12px;
+  border:0;
+  border-radius:12px;
+  background:var(--blue);
+  color:white;
+  font-weight:650;
+}
+.btn.secondary {
+  background:var(--light);
+  color:var(--blue);
+  border:1px solid #c7dce5;
+}
+.full { margin-top:12px; }
+label {
+  display:block;
+  font-weight:650;
+  margin:12px 0 5px;
+}
+input,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #aebfc7;
+  border-radius:10px;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+  font-size:19px;
+}
+.fields {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.fields input {
+  text-align:center;
+  font-weight:bold;
+}
+.hidden { display:none !important; }
+.muted { color:#526873; font-size:14px; }
+.entry {
+  border-top:1px solid var(--line);
+  padding:13px 0;
+}
+.numbers { font-size:21px; font-weight:bold; }
+.entry button {
+  margin-top:8px;
+  margin-right:5px;
+  padding:8px 12px;
+  border:0;
+  border-radius:9px;
+  background:var(--light);
+  color:var(--blue);
+}
+.empty { text-align:center; padding:15px 0; color:#526873; }
+footer {
+  text-align:center;
+  color:#526873;
+  font-size:13px;
+  padding:15px;
 }
 </style>
 </head>
 <body>
+
 <header>
-<h1>Mein Blutdruck</h1>
-<p>Einfach messen. Einfach festhalten.</p>
+  <h1>Mein Blutdruck</h1>
+  <p>Einfach messen. Einfach festhalten.</p>
 </header>
+
 <main>
 <nav>
-<button class="active" data-tab="home">Start</button>
-<button data-tab="history">Meine Werte</button>
+  <button type="button" class="active" id="homeTab">Start</button>
+  <button type="button" id="historyTab">Meine Werte</button>
 </nav>
 
 <section id="home">
-<div class="card">
-<h2>Was möchten Sie tun?</h2>
-<div class="actions">
-<button class="btn" id="newEntry">＋ Werte eingeben</button>
-<button class="btn secondary" id="goPhoto">▣ Messgerät fotografieren</button>
-</div>
-<p class="muted">Messwerte von Hand eintragen oder ein Foto auswerten lassen.</p>
-</div>
-<div class="card">
-<h2>Letzte Messung</h2>
-<div id="latest" class="empty">Noch keine Messwerte gespeichert.</div>
-</div>
-<div class="card">
-<h2>Hinweis</h2>
-<p class="muted">Diese App dokumentiert Messwerte und stellt keine Diagnose. Bitte prüfen Sie erkannte Werte immer anhand des Geräte-Displays.</p>
-</div>
+  <div class="card">
+    <h2>Was möchten Sie tun?</h2>
+    <div class="actions">
+      <button type="button" class="btn" id="newEntry">＋ Werte eingeben</button>
+      <button type="button" class="btn secondary" id="photoButton">▣ Foto (später)</button>
+    </div>
+    <p class="muted">Tragen Sie Ihre Messwerte von Hand ein.</p>
+  </div>
+
+  <div class="card">
+    <h2>Letzte Messung</h2>
+    <div id="latest" class="empty">Noch keine Messwerte gespeichert.</div>
+  </div>
 </section>
 
 <section id="formSection" class="hidden">
-<div class="card">
-<h2 id="formTitle">Neue Messung</h2>
-<div id="formOcrStatus" class="status hidden" aria-live="polite"></div>
-<p id="formHint" class="muted">Bitte prüfen Sie die Werte vor dem Speichern.</p>
-<form id="entryForm">
-<div class="fields">
-<div>
-<label for="sys">Oberer Wert (SYS)</label>
-<input id="sys" type="number" min="50" max="300" inputmode="numeric" required>
-</div>
-<div>
-<label for="dia">Unterer Wert (DIA)</label>
-<input id="dia" type="number" min="30" max="200" inputmode="numeric" required>
-</div>
-<div>
-<label for="pulse">Puls</label>
-<input id="pulse" type="number" min="20" max="250" inputmode="numeric" required>
-</div>
-</div>
-<div class="two">
-<div>
-<label for="date">Datum</label>
-<input id="date" type="date" required>
-</div>
-<div>
-<label for="time">Uhrzeit</label>
-<input id="time" type="time" required>
-</div>
-</div>
-<label for="note">Bemerkung (optional)</label>
-<textarea id="note" rows="2"></textarea>
-<button class="btn full" type="submit">Messwert speichern</button>
-<button class="btn secondary full" type="button" id="cancelForm">Abbrechen</button>
-</form>
-</div>
+  <div class="card">
+    <h2 id="formTitle">Neue Messung</h2>
+    <form id="entryForm">
+      <div class="fields">
+        <div>
+          <label for="sys">SYS</label>
+          <input id="sys" type="number" min="50" max="300" required>
+        </div>
+        <div>
+          <label for="dia">DIA</label>
+          <input id="dia" type="number" min="30" max="200" required>
+        </div>
+        <div>
+          <label for="pulse">Puls</label>
+          <input id="pulse" type="number" min="20" max="250" required>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <label for="date">Datum</label>
+          <input id="date" type="date" required>
+        </div>
+        <div>
+          <label for="time">Uhrzeit</label>
+          <input id="time" type="time" required>
+        </div>
+      </div>
+      <label for="note">Bemerkung (optional)</label>
+      <textarea id="note" rows="2"></textarea>
+      <button class="btn full" type="submit">Messwert speichern</button>
+      <button class="btn secondary full" type="button" id="cancelForm">Abbrechen</button>
+    </form>
+  </div>
 </section>
 
 <section id="history" class="hidden">
-<div class="card">
-<h2>Meine Messwerte</h2>
-<div class="two">
-<button class="btn secondary" id="exportCsv">CSV exportieren</button>
-<button class="btn secondary" id="clearAll">Alle löschen</button>
-</div>
-<div id="entries" class="empty"></div>
-</div>
+  <div class="card">
+    <h2>Meine Messwerte</h2>
+    <div class="two">
+      <button type="button" class="btn secondary" id="exportCsv">CSV exportieren</button>
+      <button type="button" class="btn secondary" id="clearAll">Alle löschen</button>
+    </div>
+    <div id="entries"></div>
+  </div>
 </section>
 
-<section id="photo" class="hidden">
-<div class="card">
-<h2>Messgerät fotografieren</h2>
-<p>Display möglichst vollständig, scharf und gut beleuchtet aufnehmen. Schrägaufnahmen werden durch mehrere Bildvarianten teilweise ausgeglichen.</p>
-<label for="photoInput" class="btn secondary">Kamera öffnen</label>
-<input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden">
-<img id="photoPreview" class="hidden" alt="Foto des Blutdruckmessgeräts">
-<div id="ocrStatus" class="status hidden" aria-live="polite"></div>
-<p class="muted">Die Erkennung läuft lokal im Browser. Sie ist nicht für alle Geräte garantiert. Bitte vergleichen Sie jeden Wert mit dem Display; bei Unsicherheit bleiben die Felder leer.</p>
-<button class="btn secondary full" id="photoCancel" type="button">Zurück</button>
-</div>
-</section>
-
-<footer>Einträge werden in diesem Browser auf diesem Gerät gespeichert. Erstellen Sie regelmäßig einen CSV-Export.</footer>
+<footer>
+  Die Messwerte werden lokal in diesem Browser gespeichert.
+  Bitte regelmäßig einen CSV-Export erstellen.
+</footer>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let records=[];
-try {
-  const saved = JSON.parse(localStorage.getItem('bpRecords') || '[]');
-  if (Array.isArray(saved)) records = saved;
-} catch(e) {
-  records = [];
-}
-try{
-  const saved=JSON.parse(localStorage.getItem('bpRecords')||'[]');
-  if(Array.isArray(saved)) records=saved;
-}catch(e){
-  records=[];
-}
+(function () {
+  "use strict";
 
-let editId=null,worker=null,photoUrl=null;
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = "bpRecords";
 
-function save(){
-localStorage.setItem('bpRecords',JSON.stringify(records));
-render();
-}
+  let records = [];
+  let editId = null;
 
-function show(tab){
-['home','history','photo','formSection'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-if(tab==='history')render();
-}
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) records = saved;
+  } catch (error) {
+    records = [];
+  }
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+  function store() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      return true;
+    } catch (error) {
+      alert("Die Daten konnten nicht gespeichert werden.");
+      return false;
+    }
+  }
 
-function today(){
-let d=new Date();
-return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-}
+  function today() {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 10);
+  }
 
-function status(message,type=''){
-let e=$('formOcrStatus');
-e.textContent=message;
-e.className='status'+(type?' '+type);
-}
+  function show(section) {
+    ["home", "formSection", "history"].forEach(id => {
+      $(id).classList.toggle("hidden", id !== section);
+    });
 
-function openForm(r={}){
-editId=r.id||null;
-$('formTitle').textContent=editId?'Messung bearbeiten':'Neue Messung';
-$('formHint').textContent=r.fromPhoto?'Bitte alle vorgeschlagenen Zahlen mit dem Geräte-Display vergleichen.':'Bitte prüfen Sie die Werte vor dem Speichern.';
-$('sys').value=r.sys??'';
-$('dia').value=r.dia??'';
-$('pulse').value=r.pulse??'';
-$('date').value=r.date||today();
-$('time').value=r.time||new Date().toTimeString().slice(0,5);
-$('note').value=r.note||'';
-if(r.ocrMessage)status(r.ocrMessage,r.ocrType);
-else $('formOcrStatus').classList.add('hidden');
-show('formSection');
-}
+    $("homeTab").classList.toggle("active", section === "home");
+    $("historyTab").classList.toggle("active", section === "history");
 
-$('newEntry').onclick=()=>openForm();
-$('cancelForm').onclick=()=>show('home');
+    if (section === "history") render();
+  }
 
-$('goPhoto').onclick=()=>{
-show('photo');
-$('photoInput').value='';
-$('photoPreview').classList.add('hidden');
-$('ocrStatus').classList.add('hidden');
-};
+  function openForm(record) {
+    const r = record || {};
+    editId = r.id || null;
 
-$('photoCancel').onclick=()=>show('home');
+    $("formTitle").textContent =
+      editId ? "Messung bearbeiten" : "Neue Messung";
 
-$('entryForm').onsubmit=e=>{
-e.preventDefault();
-let r={
-id:editId||Date.now(),
-sys:+$('sys').value,
-dia:+$('dia').value,
-pulse:+$('pulse').value,
-date:$('date').value,
-time:$('time').value,
-note:$('note').value.trim()
-};
-if(r.sys<=r.dia){
-alert('Bitte prüfen: Der obere Wert sollte über dem unteren Wert liegen.');
-return;
-}
-if(editId)records=records.map(x=>x.id===editId?r:x);
-else records.push(r);
-records.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
-save();
-show('history');
-};
+    $("sys").value = r.sys ?? "";
+    $("dia").value = r.dia ?? "";
+    $("pulse").value = r.pulse ?? "";
+    $("date").value = r.date || today();
+    $("time").value = r.time || new Date().toTimeString().slice(0, 5);
+    $("note").value = r.note || "";
 
-function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+    show("formSection");
+  }
 
-function render(){
-records.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
-let r=records[0];
-$('latest').innerHTML=r
-?`<div class="numbers">${r.sys}/${r.dia} mmHg · Puls ${r.pulse}</div><div class="muted">${r.date} · ${r.time}</div>`
-:'Noch keine Messwerte gespeichert.';
-$('entries').innerHTML=records.length
-?records.map(r=>`<div class="entry"><div class="numbers">${r.sys}/${r.dia} mmHg · Puls ${r.pulse}</div><small>${r.date} · ${r.time} ${esc(r.note||'')}</small><div><button onclick="editRecord(${r.id})">Bearbeiten</button> <button onclick="deleteRecord(${r.id})">Löschen</button></div></div>`).join('')
-:'Noch keine Messwerte vorhanden.';
-}
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[char]);
+  }
 
-window.editRecord=id=>openForm(records.find(r=>r.id===id));
-window.deleteRecord=id=>{
-if(confirm('Diesen Messwert löschen?')){
-records=records.filter(r=>r.id!==id);
-save();
-}
-};
+  function render() {
+    records.sort((a, b) =>
+      ((b.date || "") + (b.time || ""))
+        .localeCompare((a.date || "") + (a.time || ""))
+    );
 
-$('exportCsv').onclick=()=>{
-let rows=[['Datum','Uhrzeit','SYS','DIA','Puls','Bemerkung'],...records.map(r=>[r.date,r.time,r.sys,r.dia,r.pulse,r.note])];
-let csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
-let a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-a.download='mein-blutdruck.csv';
-a.click();
-URL.revokeObjectURL(a.href);
-};
+    const latest = records[0];
 
-$('clearAll').onclick=()=>{
-if(confirm('Alle gespeicherten Messwerte unwiderruflich löschen?')){
-records=[];
-save();
-}
-};
+    $("latest").innerHTML = latest
+      ? `<div class="numbers">${latest.sys}/${latest.dia} mmHg · Puls ${latest.pulse}</div>
+         <div class="muted">${escapeHtml(latest.date)} · ${escapeHtml(latest.time)}</div>`
+      : "Noch keine Messwerte gespeichert.";
 
-async function getWorker(){
-if(!window.Tesseract)throw Error('Texterkennung konnte nicht geladen werden. Internetverbindung prüfen.');
-if(!worker){
-worker=await Tesseract.createWorker('eng',1,{
-logger:m=>{
-if(m.status==='recognizing text')
-$('ocrStatus').textContent='Bild wird ausgewertet … '+Math.round((m.progress||0)*100)+'%';
-}
-});
-await worker.setParameters({
-tessedit_pageseg_mode:'11',
-preserve_interword_spaces:'1'
-});
-}
-return worker;
-}
+    if (!records.length) {
+      $("entries").innerHTML =
+        '<div class="empty">Noch keine Messwerte vorhanden.</div>';
+      return;
+    }
 
-function makeVariants(file){
-return new Promise((resolve,reject)=>{
-let img=new Image(),url=URL.createObjectURL(file);
-img.onload=()=>{
-try{
-let scale=Math.min(2,1800/Math.max(img.width,img.height));
-let w=Math.round(img.width*scale),h=Math.round(img.height*scale);
-let c=document.createElement('canvas');
-c.width=w;c.height=h;
-let x=c.getContext('2d',{willReadFrequently:true});
-x.drawImage(img,0,0,w,h);
-let original=c.toDataURL('image/png');
-let d=x.getImageData(0,0,w,h),p=d.data;
-for(let i=0;i<p.length;i+=4){
-let g=.299*p[i]+.587*p[i+1]+.114*p[i+2];
-let v=Math.max(0,Math.min(255,(g-128)*1.65+128));
-p[i]=p[i+1]=p[i+2]=v;
-}
-x.putImageData(d,0,0);
-let contrast=c.toDataURL('image/png');
-for(let i=0;i<p.length;i+=4){
-let v=p[i]>145?255:0;
-p[i]=p[i+1]=p[i+2]=v;
-}
-x.putImageData(d,0,0);
-let bw=c.toDataURL('image/png');
-URL.revokeObjectURL(url);
-resolve([original,contrast,bw]);
-}catch(e){
-URL.revokeObjectURL(url);
-reject(e);
-}
-};
-img.onerror=()=>{
-URL.revokeObjectURL(url);
-reject(Error('Foto konnte nicht gelesen werden'));
-};
-img.src=url;
-});
-}
+    $("entries").innerHTML = records.map(r => `
+      <div class="entry">
+        <div class="numbers">${r.sys}/${r.dia} mmHg · Puls ${r.pulse}</div>
+        <div class="muted">${escapeHtml(r.date)} · ${escapeHtml(r.time)}</div>
+        <div>${escapeHtml(r.note || "")}</div>
+        <button type="button" data-edit="${r.id}">Bearbeiten</button>
+        <button type="button" data-delete="${r.id}">Löschen</button>
+      </div>
+    `).join("");
+  }
 
-function parseText(t){
-let s=t.toUpperCase().replace(/[|]/g,'I').replace(/O/g,'0');
-let nums=(s.match(/\b\d{2,3}\b/g)||[]).map(Number).filter(n=>n>=20&&n<=300);
-let sys='',dia='',pulse='';
-const patterns=[
-[/\bSYS(?:TOLIC)?\D{0,8}(\d{2,3})/,v=>sys=v],
-[/\bDIA(?:STOLIC)?\D{0,8}(\d{2,3})/,v=>dia=v],
-[/\b(?:PULS?|PULSE|PR)\D{0,8}(\d{2,3})/,v=>pulse=v]
-];
-for(let [re,set] of patterns){
-let m=s.match(re);
-if(m)set(+m[1]);
-}
-if(!sys&&nums.length>=3)sys=nums[0];
-if(!dia&&nums.length>=3)dia=nums[1];
-if(!pulse&&nums.length>=3)pulse=nums[2];
-return {sys,dia,pulse,raw:t};
-}
+  $("homeTab").addEventListener("click", () => show("home"));
+  $("historyTab").addEventListener("click", () => show("history"));
+  $("newEntry").addEventListener("click", () => openForm());
+  $("cancelForm").addEventListener("click", () => show("home"));
 
-$('photoInput').onchange=async e=>{
-let f=e.target.files&&e.target.files[0];
-if(!f)return;
-if(photoUrl)URL.revokeObjectURL(photoUrl);
-photoUrl=URL.createObjectURL(f);
-$('photoPreview').src=photoUrl;
-$('photoPreview').classList.remove('hidden');
-$('ocrStatus').classList.remove('hidden');
-$('ocrStatus').textContent='Foto übernommen. Mehrere Bildvarianten werden geprüft …';
+  $("photoButton").addEventListener("click", () => {
+    alert("Die Fotoerkennung bauen wir im nächsten Schritt wieder ein.");
+  });
 
-try{
-let w=await getWorker();
-let variants=await makeVariants(f),results=[];
-for(let i=0;i<variants.length;i++){
-$('ocrStatus').textContent=`Erkennungsdurchlauf ${i+1} von ${variants.length} …`;
-let r=await w.recognize(variants[i]);
-results.push(parseText(r.data.text||''));
-}
-let chosen={};
-for(let k of ['sys','dia','pulse']){
-let vals=results.map(r=>r[k]).filter(Boolean);
-let counts={};
-vals.forEach(v=>counts[v]=(counts[v]||0)+1);
-let sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-if(sorted.length&&sorted[0][1]>=2)chosen[k]=Number(sorted[0][0]);
-else chosen[k]='';
-}
-let valid=chosen.sys&&chosen.dia&&chosen.pulse&&
-chosen.sys>chosen.dia&&
-chosen.sys>=70&&chosen.sys<=250&&
-chosen.dia>=40&&chosen.dia<=150&&
-chosen.pulse>=30&&chosen.pulse<=200;
+  $("entryForm").addEventListener("submit", event => {
+    event.preventDefault();
 
-let msg=valid
-?`Mehrere Bildvarianten stimmen überein: SYS ${chosen.sys}, DIA ${chosen.dia}, Puls ${chosen.pulse}. Bitte trotzdem mit dem Display vergleichen.`
-:`Keine ausreichend übereinstimmende Erkennung. Vorschläge (nur wenn mehrfach erkannt): SYS ${chosen.sys||'—'}, DIA ${chosen.dia||'—'}, Puls ${chosen.pulse||'—'}. Bitte Werte manuell ablesen und eintragen.`;
+    const r = {
+      id: editId || Date.now(),
+      sys: Number($("sys").value),
+      dia: Number($("dia").value),
+      pulse: Number($("pulse").value),
+      date: $("date").value,
+      time: $("time").value,
+      note: $("note").value.trim()
+    };
 
-openForm({
-sys:valid?chosen.sys:'',
-dia:valid?chosen.dia:'',
-pulse:valid?chosen.pulse:'',
-date:today(),
-time:new Date().toTimeString().slice(0,5),
-note:'Fotoerkennung – bitte kontrollieren',
-fromPhoto:true,
-ocrMessage:msg,
-ocrType:valid?'success':'error'
-});
-}catch(err){
-openForm({
-date:today(),
-time:new Date().toTimeString().slice(0,5),
-note:'Fotoerkennung fehlgeschlagen',
-fromPhoto:true,
-ocrMessage:'Erkennung fehlgeschlagen: '+(err.message||err)+'. Bitte Werte manuell eintragen.',
-ocrType:'error'
-});
-}
-};
+    if (r.sys <= r.dia) {
+      alert("Bitte prüfen: SYS sollte über DIA liegen.");
+      return;
+    }
 
-render();
+    if (editId) {
+      records = records.map(old => old.id === editId ? r : old);
+    } else {
+      records.push(r);
+    }
 
-alert('JavaScript funktioniert!');
+    if (store()) show("history");
+  });
 
-if('serviceWorker'in navigator)
-window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  $("entries").addEventListener("click", event => {
+    const edit = event.target.closest("[data-edit]");
+    const del = event.target.closest("[data-delete]");
+
+    if (edit) {
+      const id = Number(edit.dataset.edit);
+      const record = records.find(r => Number(r.id) === id);
+      if (record) openForm(record);
+    }
+
+    if (del) {
+      const id = Number(del.dataset.delete);
+      if (confirm("Diesen Messwert löschen?")) {
+        records = records.filter(r => Number(r.id) !== id);
+        if (store()) render();
+      }
+    }
+  });
+
+  $("clearAll").addEventListener("click", () => {
+    if (confirm("Alle Messwerte wirklich löschen?")) {
+      records = [];
+      if (store()) render();
+    }
+  });
+
+  $("exportCsv").addEventListener("click", () => {
+    const rows = [
+      ["Datum", "Uhrzeit", "SYS", "DIA", "Puls", "Bemerkung"],
+      ...records.map(r => [
+        r.date, r.time, r.sys, r.dia, r.pulse, r.note
+      ])
+    ];
+
+    const csv = "\ufeff" + rows.map(row =>
+      row.map(value =>
+        '"' + String(value ?? "").replace(/"/g, '""') + '"'
+      ).join(";")
+    ).join("\r\n");
+
+    const url = URL.createObjectURL(
+      new Blob([csv], { type: "text/csv;charset=utf-8" })
+    );
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "mein-blutdruck.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  render();
+  show("home");
+
+  console.log("Mein Blutdruck: JavaScript erfolgreich gestartet.");
+})();
 </script>
 </body>
 </html>
