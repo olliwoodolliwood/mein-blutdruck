@@ -1,6 +1,10 @@
- 
-const CACHE_NAME = 'mein-blutdruck-v5';
-const CORE = ['./', './index.html', './manifest.webmanifest'];
+const CACHE_NAME = 'mein-blutdruck-v6';
+
+const CORE = [
+  './',
+  './index.html',
+  './manifest.webmanifest'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -15,7 +19,10 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key.startsWith('mein-blutdruck-') && key !== CACHE_NAME)
+          .filter(key =>
+            key.startsWith('mein-blutdruck-') &&
+            key !== CACHE_NAME
+          )
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -33,14 +40,16 @@ self.addEventListener('fetch', event => {
       .then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(event.request, copy));
         }
         return response;
       })
       .catch(() =>
-        caches.match(event.request).then(
-          cached => cached || caches.match('./index.html')
-        )
+        caches.match(event.request)
+          .then(cached =>
+            cached || caches.match('./index.html')
+          )
       )
   );
 });
